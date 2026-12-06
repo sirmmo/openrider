@@ -1,0 +1,37 @@
+# The timeline and multiplayer
+
+A shift is played from a clock and a stream of ordered events (`timeline.js`). Online, the stream
+is a **realtime room** on Lilienstern's game server (`wss://lilienstern.fantasymaps.org/rt`, see
+Lilienstern's [realtime rooms](https://ingmmo.com/lilienstern/realtime.html)): every event has the
+room's sequence number and the server's time. Solo, a local room (`localRoom`) numbers events and
+times them from a clock that can stop.
+
+## The canonical order
+
+The host's `start` event fixes T0 and the settings (the seed, the shift, how many computer
+riders). Time is cut in slots of one step; slot *k* holds the events whose time falls in it. The
+state after slot *k* is: the state after slot *k − 1*, then slot *k*'s events in sequence order,
+then one step. It depends only on the events and their times, never on when a browser heard them.
+
+- A slot is played once its time, plus `lag` (350 ms online), has passed by the room's clock.
+- An event that arrives for a slot already played (a slow line) rolls the shift back to the last
+  checkpoint before it (one every 15 slots) and plays forward again.
+- `view()` shows the played state plus the open slot's events, so an order taken or a delivery
+  paid shows at once.
+- Browsers send their fingerprint every 30 slots as an event and compare.
+
+## What goes where
+
+| Channel | What | |
+|---|---|---|
+| state (30 a second at most, Rider sends 8) | `{x, y, h, v, f}`: position, heading, speed, flags (walking, carrying, lights, fallen, scooter, cargo) | relayed to the riders within 650 m (`sub`), never logged; drawn 120 ms in the past, interpolated |
+| `claim` | `order:<id>` | first come wins, arbitrated by the server; the shift's `accept` |
+| events | `start`, `rider`, `pickup`, `deliver`, `drop`, `leftover`, `spend`, `fp`, `emote` | ordered, kept, replayed to late joiners |
+| server events | `join`, `leave`, `host` | a person gone for good: a computer rider takes the seat |
+
+So the board is the same everywhere (the same seed, clock and events), an order goes to one rider
+(the server's claim, then the shift's own check: a computer rider may have taken it in the same
+slot), and everyone agrees on everyone's money, while each person's riding stays smooth and local.
+
+Computer riders live in the state (they never send anything), so solo and online play run the
+same code.
