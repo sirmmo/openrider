@@ -103,6 +103,7 @@ export function createTraffic(city, opts = {}) {
         }
       }
       c.honk -= dt;
+      if (c.hit > now) target = 0;
       c.v += Math.max(-7 * dt, Math.min(2.5 * dt, target - c.v));
       if (c.v < 0) c.v = 0;
       c.s += c.dir * c.v * dt;
@@ -129,11 +130,14 @@ export function createTraffic(city, opts = {}) {
       if (rider && rider.fallen === 0 && !rider.walking) {
         const dx = rider.x - c.x; const dy = rider.y - c.y;
         const along = dx * c.hx + dy * c.hy; const across = -dx * c.hy + dy * c.hx;
-        if (Math.abs(along) < c.len / 2 + 0.8 && Math.abs(across) < c.w / 2 + 0.35) {
+        if (Math.abs(along) < c.len / 2 + 0.8 && Math.abs(across) < c.w / 2 + 0.35 && !(c.hit > now)) {
+          // A rider who rides into a car falls; a car that reaches a rider standing still stops
+          // (and honks). Either way the car waits a moment and the contact counts once.
           const dot = rider.hx * c.hx + rider.hy * c.hy;
           const closing = dot < -0.3 ? rider.v + c.v : rider.v - c.v * Math.max(0, dot);
-          if (closing > 4.5) ev.push({ type: 'crash', with: c.kind, x: c.x, y: c.y });
-          else { rider.v = Math.min(rider.v, Math.max(0, c.v * Math.max(0, dot))); ev.push({ type: 'bump', with: c.kind }); }
+          c.hit = now + 4; c.v = 0;
+          if (rider.v > 3 && closing > 4.5) ev.push({ type: 'crash', with: c.kind, x: c.x, y: c.y });
+          else { rider.v = Math.min(rider.v, 1); ev.push({ type: 'bump', with: c.kind }); if (c.honk <= 0) { c.honk = 3; ev.push({ type: 'honk', x: c.x, y: c.y }); } }
         }
       }
     }
@@ -166,7 +170,7 @@ export function createTraffic(city, opts = {}) {
       tr.head = a; tr.tail = b;
       if (rider && rider.fallen === 0 && !rider.walking) {
         const dx = rider.x - tr.x; const dy = rider.y - tr.y;
-        if (Math.abs(dx * tr.hx + dy * tr.hy) < tr.len / 2 && Math.abs(-dx * tr.hy + dy * tr.hx) < 1.6 && tr.stop <= 0) ev.push({ type: 'crash', with: 'tram', x: tr.x, y: tr.y });
+        if (rider.v > 3 && !(tr.hit > now) && Math.abs(dx * tr.hx + dy * tr.hy) < tr.len / 2 && Math.abs(-dx * tr.hy + dy * tr.hx) < 1.6 && tr.stop <= 0 && (tr.hit = now + 5)) ev.push({ type: 'crash', with: 'tram', x: tr.x, y: tr.y });
       }
     }
     return ev;

@@ -296,7 +296,7 @@ export function buildCity(osm, c) {
       if (k && t.access !== 'private' && t.disused !== 'yes') pois.push([dm(p[0]), dm(p[1]), kindOf(k), nameOf(t.name || t.brand || '')]);
     }
     if (isWater && t.access !== 'private' && t.drinking_water !== 'no') {
-      const text = [t.fountain, t['drinking_water:design'], t.design, t.name, t.description, t['fountain:type'], t.model].filter(Boolean).join(' ').toLowerCase();
+      const text = [t.fountain, t['drinking_water:design'], t.design, t.name, t.description, t['fountain:type'], t.model, t.operator, t['operator:website']].filter(Boolean).join(' ').toLowerCase();
       const local = water.some((wd) => text.includes(wd)) ? 1 : 0;
       fountains.push([dm(p[0]), dm(p[1]), local, nameOf(t.name || '')]);
     } else if (t.amenity === 'fountain') decoFountains.push(dm(p[0]), dm(p[1]));

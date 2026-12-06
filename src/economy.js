@@ -67,8 +67,8 @@ export function canBuy(G, career, id) {
   const it = G.items.find((i) => i.id === id);
   if (!it) return { ok: false, why: 'unknown' };
   if ((career.owned || []).includes(id) && !it.consumable) return { ok: false, why: 'owned' };
-  if ((career.money || 0) < it.price) return { ok: false, why: 'money' };
   if (it.needs && !(career.owned || []).includes(it.needs)) return { ok: false, why: 'needs' };
+  if ((career.money || 0) < it.price) return { ok: false, why: 'money' };
   if (it.level && (career.level || 0) < it.level) return { ok: false, why: 'level' };
   return { ok: true };
 }

@@ -202,7 +202,7 @@ export function ride(r, dt, input, world = {}) {
     if (e.rough && !r.walking) ev.push({ type: 'rough', e: r.e, level: e.rough });
   }
   // Tram rails along the street: crossing them at a slant (weaving across) can catch a wheel.
-  if (!SCOOTER(r) && e.flags & F.TRAM && Math.abs(r.lat - before) / Math.max(dt, 1e-3) > 1.8 && r.v > 4 && Math.sign(r.lat) !== Math.sign(before)) {
+  if (!SCOOTER(r) && input.lateral && e.flags & F.TRAM && Math.abs(r.lat - before) / Math.max(dt, 1e-3) > 1.8 && r.v > 4 && Math.sign(r.lat) * Math.sign(before) < 0) {
     if (r.random() < (world.rain > 0.3 ? B.tramSlipWet : B.tramSlip) * 0.6) fall(r, ev, 'tram');
   }
   // Signals passed.
