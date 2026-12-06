@@ -15,6 +15,7 @@ import { F, CLASSES } from '../src/city.js';
 import { WIDTHS } from '../src/bundle.js';
 import { PROFILES } from '../src/route.js';
 import { BODY_DEFAULTS } from '../src/rider.js';
+import { ARCADE_DEFAULTS } from '../src/arcade.js';
 import { cityQuery, boxAround } from '../src/osm.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -29,6 +30,7 @@ const PAGES = [
   ['riding', 'Riding the street graph'],
   ['shift', 'The shift: orders and money'],
   ['multiplayer', 'The timeline and multiplayer'],
+  ['arcade', 'Arcade rounds'],
   ['view', 'The city view'],
   ['configuring', 'Configuring a game'],
   ['rider', 'Rider'],
@@ -53,6 +55,7 @@ const GENERATED = {
   profiles: () => table(['Profile', 'Speed', 'Walking', 'Steps', 'Cycle lanes', 'Cobbles (sett, cobbles)', 'Climb', 'One-ways', 'Cars only', 'ZTL (s)'],
     Object.entries(PROFILES).map(([k, p]) => [`<code>${k}</code>`, p.speed, p.walk, p.steps, `×${p.cycle}`, `×${p.rough[1]}, ×${p.rough[2]}`, p.climb, p.oneway, p.cars ? 'yes' : 'no', p.ztl])),
   body: () => table(['<code>[body]</code> key', 'Default'], Object.entries(BODY_DEFAULTS).map(([k, v]) => [`<code>${snake(k)}</code>`, val(v)])),
+  ARCADE: () => table(['<code>[arcade]</code> key', 'Default'], Object.entries(ARCADE_DEFAULTS).map(([k, v]) => [`<code>${snake(k)}</code>`, val(v)])),
   hooks: () => `<p>Hooks: ${HOOKS.map((h) => `<code>${h}</code>`).join(', ')}. Comparisons: ${CMPS.map((c) => `<code>${c}</code>`).join(', ')}. Effects: ${EFFECTS.map((e) => `<code>${e}</code>`).join(', ')}.</p>`,
   query: () => `<pre><code>${esc(cityQuery(boxAround(44.4942, 11.3438, 1150)))}</code></pre>`,
 };

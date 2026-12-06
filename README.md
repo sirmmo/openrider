@@ -64,6 +64,13 @@ Bologna, Rome, Paris, Berlin and New York.
   never enter the shared state; claims (first come wins) give an order to one rider. A shift's
   game speed (`[time] speeds`, picked before it starts and kept in its `start` event) speeds up
   the clock without changing anything measured in game time.
+- **Arcade rounds** (`arcade.js`, switched on by a start event's `rules`): a few minutes of play,
+  orders popping up around each rider with a hot pick, points, combos and extra seconds, special
+  orders, street events, objectives; party rules for rooms: steal the order (a claim per steal,
+  protection and a cooldown), relays between team-mates, live events, a podium's awards. Every rule
+  is off unless named; a shift without them is the realistic one, its fingerprints unchanged (a
+  golden test keeps them). The rider takes arcade options too (feel, boosts, drifts, hops, amber
+  lights, closed streets), all off by default.
 - **Configured:** a game folder in the GlassBox conventions (`game.toml`, `params.toml` with
   `$param`, `.gbx` rules, `.rdr` event scripts with `on` / `every` / `at` / `if` / `chance` / `do`,
   translations). Every error names its file.
