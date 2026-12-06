@@ -11,6 +11,20 @@ OpenCurator, OpenRogue, OpenSignalbox):
 | `*.rdr` | event scripts |
 | `i18n/<lang>.toml` | the texts |
 
+## The clock
+
+`[time]`: `scale` (game seconds a real second), `step` (game seconds a step of the shift) and
+`speeds`, the game speeds a player may pick for a shift (multipliers of `scale`, each above 0 and
+at most 8, 1 among them; the engine's default is `[1]`, no choice). The game sends the one picked
+in its `start` event; see [the timeline](multiplayer.html#the-game-speed).
+
+```toml
+[time]
+scale = 6
+step = 12
+speeds = [1, 1.5, 2, 3]
+```
+
 ## Order kinds
 
 `[[kind]]`: `id`, `from` (kinds of place), `weight`, `size`, `heavy`, `heat`, `shake`, `fragile`,

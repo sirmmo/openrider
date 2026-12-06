@@ -35,7 +35,27 @@ paths, cycleways or the wrong way; a cargo bike no steps; nobody a trunk road.
 The bicycle's top speed (`vmax`) times: a cycle lane (×1.08), the surface (×0.85 sett, ×0.68
 cobbles), the climb (`1 − climb × grade`, an e-bike with battery climbs at 1.5), a descent (up to
 ×1.25), a flat tyre (×0.45), the wrong way (×0.65), hunger and thirst, the load (heavy groceries,
-on a cargo bike less), rain. Walking is 3.2 m/s, steps 1.6.
+on a cargo bike less), rain. Walking the bicycle is 3.2 m/s, steps 1.6.
+
+## On foot: delivering by hand
+
+Sometimes the door is quicker on foot: up a flight of steps, through a passage, back along a
+one-way street. `park(r)` locks the bicycle where the rider stands (`r.parked`: its edge, place
+and heading; the game draws it); from then the rider **walks with the bag** by the walk profile
+(`route.js`'s `walk`: steps at 2.5 m/s, everything else 3.2, climbs slower, either way along
+one-ways, never a trunk road; `mayRide` follows it). On foot nothing happens to the bicycle (no
+wear, punctures or chains), there is no red light to run nor tram rail to catch, a kilometre costs
+`foot_km` of the energy, shaking `foot_shake` of the food's (a soup carried by hand barely
+spills), and heavy bags slow the walk a little (`foot_load`, at most a quarter). `unpark(r)`, once
+back within 15 m of it, puts the rider on the bicycle again, as it was left.
+
+Whether it is worth it is a pure function, `byHand(city, from, to, profile, { scale, dir })`
+(`route.js`): the walk route and the vehicle's, in game seconds. Walking there counts locking
+the bicycle (`HAND.lock`, 30 s); the round trip counts the walk back and the unlock (`HAND.unlock`,
+20 s) against riding there and back. Walking is `better` when it reaches the door at least
+`HAND.minGain` (60 s) or `HAND.minShare` (a quarter of the ride) sooner, within `HAND.reach`
+(400 m of walking), and its round trip is no longer than the ride's. A scooter that may not enter
+a pedestrian quarter always gains. Every browser gets the same answer (routes break ties alike).
 
 ## The body and the kit
 

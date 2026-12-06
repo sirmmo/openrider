@@ -11,6 +11,7 @@ scripts = ["town.gbx", "town.rdr"]
 [time]
 scale = 10        # game seconds a real second
 step = 20         # game seconds a step
+speeds = [1, 2]   # the game speeds a player may pick for a shift (1, the usual, first)
 
 [board]
 per_rider = $orders_per_rider

@@ -90,3 +90,26 @@ test('a saved extract of Rome: nasoni and sampietrini', () => {
   assert.ok(c.E.filter((e) => e.rough).length > c.E.length / 4, 'sett everywhere');
   assert.ok(c.pois.length >= 30);
 });
+
+test('on foot: the bicycle parked, walking either way at the walk pace, back on the bicycle only beside it', async () => {
+  const { park, unpark, topSpeed } = await import('../src/rider.js');
+  const { PROFILES } = await import('../src/route.js');
+  const e = edge('Via Tre');   // one-way west to east for everyone
+  const r = createRider(city, kit(), { e: e.id, d: e.len / 2, dir: -1 }, { random: () => 0.99, cond: 80 });
+  assert.equal(r.wrong, true, 'on the bicycle, westwards is the wrong way');
+  const spot = park(r);
+  assert.ok(r.parked && r.walking && !r.wrong, 'on foot, no wrong way');
+  assert.equal(spot.e, e.id);
+  r.carry.set(1, { kind: { id: 'soup', shake: 1, heat: 0 }, q: 100 });
+  for (let i = 0; i < 160; i++) ride(r, 0.05, { throttle: 1 }, { scale: 6 });
+  assert.ok(Math.abs(r.v - topSpeed(r)) < 0.3 && r.v <= PROFILES.walk.speed * 1.25, `a walking pace (${r.v.toFixed(2)})`);
+  assert.equal(r.cond, 80, 'the bicycle wears nothing');
+  assert.ok(r.carry.get(1).q > 99, 'a soup carried by hand on sett barely shakes');
+  r.carry.set(2, { kind: { id: 'groceries', heavy: 1, size: 2 }, q: 100 });
+  const light = topSpeed({ ...r, carry: new Map() }); const heavy = topSpeed(r);
+  assert.ok(heavy < light && heavy > light * 0.8, 'heavy groceries slow the walk a little');
+  assert.equal(r.e, spot.e); assert.equal(unpark(r), false, 'the bicycle is too far');
+  for (let i = 0; i < 400 && Math.hypot(r.x - spot.x, r.y - spot.y) > 5; i++) { r.dir = Math.sign(spot.s - r.s) || r.dir; ride(r, 0.05, { throttle: 0.5 }, { scale: 6 }); }
+  assert.equal(unpark(r), true);
+  assert.equal(r.parked, null); assert.equal(r.e, spot.e); assert.equal(r.s, spot.s); assert.equal(r.wrong, true, 'on the bicycle again, as it was left');
+});

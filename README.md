@@ -49,7 +49,9 @@ Bologna, Rome, Paris, Berlin and New York.
   is two numbers. Its speed comes from the bicycle, the street (lanes, cobbles, the climb),
   the load, the rider's body (energy, water), a flat tyre, riding the wrong way. Things happen:
   punctures, dropped chains, a wheel in the tram tracks (worse in the rain), red lights run. The
-  food carried loses quality with time (heat), with shaking and with falls, as its kind says.
+  food carried loses quality with time (heat), with shaking and with falls, as its kind says. On
+  foot: the bicycle locked where it stands and the bag carried by the walk profile, with
+  `byHand()` saying when that reaches a door sooner than riding (steps, passages, one-ways).
 - **The shift**, shared and deterministic: the clock, the weather, the order board (orders drawn
   by kind from a Poisson law, following the hour's demand curve, the rain and GlassBox's
   *Appetite* map of the districts), the economy (the offer, an early bonus, tips, the platform's
@@ -59,7 +61,9 @@ Bologna, Rome, Paris, Berlin and New York.
   or a local one's): slot by slot, the events of each step's time in their order, then the step.
   An event that arrives late (a slow line) rolls back to a checkpoint and plays again, so every
   browser agrees whenever it heard what. Online, positions travel on the room's state channel and
-  never enter the shared state; claims (first come wins) give an order to one rider.
+  never enter the shared state; claims (first come wins) give an order to one rider. A shift's
+  game speed (`[time] speeds`, picked before it starts and kept in its `start` event) speeds up
+  the clock without changing anything measured in game time.
 - **Configured:** a game folder in the GlassBox conventions (`game.toml`, `params.toml` with
   `$param`, `.gbx` rules, `.rdr` event scripts with `on` / `every` / `at` / `if` / `chance` / `do`,
   translations). Every error names its file.

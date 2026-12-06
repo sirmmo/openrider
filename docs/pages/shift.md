@@ -10,6 +10,14 @@ it; what moves money is, with the game time it happened.
 `[time] scale` game seconds pass in a real second, and a step is `[time] step` game seconds.
 Rider uses 6 and 12: an hour and a half's shift is fifteen minutes of play, a step two seconds.
 
+A shift may be played faster: its **game speed**, one of `[time] speeds` (Rider: 1, 1.5, 2 and 3),
+chosen before it starts and kept in the `start` event (see [the timeline](multiplayer.html)),
+multiplies `scale` for the whole shift. At 2 a step takes one real second and the shift half the
+time. The shift never sees it: orders, promises, preparation, pay and the computer riders' ride per
+step are in game time, so the same events at the same game times give the same shift, with the same
+fingerprint, at any speed. A game moves its own rider and traffic by `dt × speed` (rider.js and
+traffic.js take real seconds) so that riding keeps to game time too.
+
 ## Orders
 
 Each step, each kind of order (`[[kind]]`) is drawn from a Poisson law with mean
