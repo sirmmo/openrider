@@ -1,0 +1,5 @@
+# Town's numbers, used as $name in game.toml and the scripts (the simulator's --set name=value).
+orders_per_rider = 4
+min_km = 0.25
+noshow = 0.06
+appetite = 1

@@ -1,0 +1,6 @@
+# The districts' appetite: it grows where people live (a "homes" unit in every district with
+# doors, scaled by how many and by the hour's meal curve), spreads to the next districts and fades;
+# each delivery takes some away (the engine). New orders go where it is highest.
+unitRule homes
+    map Appetite out $appetite
+end

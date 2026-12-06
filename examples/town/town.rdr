@@ -1,0 +1,11 @@
+# Town's events: the lunch rush pays a little more.
+event lunch-rush
+    at 12:45
+    do surge set 0.5
+    do message msg.rush
+end
+
+event rush-over
+    at 13:45
+    do surge set 0
+end

@@ -1,0 +1,123 @@
+# Town: OpenRider's example game, the smallest whole one. A lunch shift in any city bundle: meals,
+# pizza, pharmacy orders and groceries; one bicycle, one bag; the board, the pay and the rating as
+# the engine has them. The tests and the documentation play it.
+id = "town"
+name = "Town"
+version = "0.1.0"
+languages = ["en"]
+default_language = "en"
+scripts = ["town.gbx", "town.rdr"]
+
+[time]
+scale = 10        # game seconds a real second
+step = 20         # game seconds a step
+
+[board]
+per_rider = $orders_per_rider
+min_km = $min_km
+max_km = 2.0
+noshow = $noshow
+
+[pay]
+base = 2.0
+per_km = 0.65
+
+[curve]
+meals = [0.3, 0.2, 0.1, 0.1, 0.1, 0.1, 0.15, 0.3, 0.4, 0.5, 0.6, 1.2, 2.0, 2.2, 1.4, 0.6, 0.5, 0.7, 1.2, 2.0, 2.4, 2.0, 1.2, 0.6]
+
+[[map]]
+id = "Appetite"
+decay = 0.02
+diffuse = 0.1
+
+[[kind]]
+id = "hot"
+from = ["restaurant", "fast_food", "kebab", "burger", "asian", "indian", "sushi"]
+weight = 10
+heat = 1.1
+prep = [8, 16]
+due = 18
+curve = "meals"
+
+[[kind]]
+id = "pizza"
+from = ["pizzeria"]
+weight = 8
+size = 2
+heat = 1.0
+shake = 0.5
+prep = [8, 14]
+due = 18
+extra = 0.3
+curve = "meals"
+
+[[kind]]
+id = "pharmacy"
+from = ["pharmacy", "chemist"]
+weight = 2
+size = 0.5
+prep = [2, 5]
+due = 10
+extra = 1.2
+
+[[kind]]
+id = "groceries"
+from = ["supermarket", "convenience", "greengrocer"]
+weight = 3
+size = 3
+heavy = 1
+prep = [10, 18]
+due = 30
+extra = 1.0
+
+[[item]]
+id = "bike"
+slot = "bike"
+price = 0
+vmax = 9
+accel = 2.2
+brake = 6
+climb = 6
+
+[[item]]
+id = "ebike"
+slot = "bike"
+price = 600
+vmax = 11.5
+accel = 2.8
+brake = 6
+profile = "ebike"
+range = 30
+
+[[item]]
+id = "backpack"
+slot = "bag"
+price = 0
+capacity = 3
+
+[[item]]
+id = "thermal"
+slot = "bag"
+price = 45
+capacity = 4
+insulated = true
+
+[[service]]
+id = "coffee"
+price = 1.2
+
+[[service]]
+id = "water"
+price = 0
+
+[[service]]
+id = "puncture"
+price = 8
+
+[[day]]
+id = "lunch"
+city = "any"
+start = "12:00"
+hours = 2
+stars = [15, 25, 35]
+goal = [{ kind = "deliveries", n = 4 }]
