@@ -25,7 +25,8 @@
 // bicycle, unpark() rides on from its spot.
 //
 // Arcade riding (all off unless the world names it, so a realistic shift rides as it always has):
-// world.feel scales the bicycle's acceleration, braking and moving across the street; world.boost
+// world.feel scales the bicycle's acceleration, braking, moving across the street and the pace on
+// foot (feel.walk: a rider jogging with the bicycle through a pedestrian street); world.boost
 // (an espresso, a slipstream, a drift's kick) multiplies the top speed and the acceleration;
 // world.skill.drift lets a committed turn at speed keep its pace (a `drift` event) instead of
 // scrubbing it; world.skill.hop and input.hop lift the bicycle for a moment (r.air: over cobbles
@@ -146,9 +147,9 @@ export function topSpeed(r, world = {}) {
   if (r.parked) {
     // On foot: the walk profile's pace, heavy bags slowing it a little.
     let heavy = 0; for (const c of r.carry.values()) heavy += (c.kind.heavy ? 1 : 0.15) * (c.kind.size || 1);
-    return Math.max(0.5, edgeSpeed(PROFILES.walk, e, r.dir) * Math.max(0.75, 1 - B.footLoad * heavy));
+    return Math.max(0.5, edgeSpeed(PROFILES.walk, e, r.dir) * Math.max(0.75, 1 - B.footLoad * heavy)) * (world.feel?.walk || 1);
   }
-  if (r.walking) return e.cls === 9 ? B.steps : B.walk;
+  if (r.walking) return (e.cls === 9 ? B.steps : B.walk) * (world.feel?.walk || 1);
   let v = b.vmax;
   if (e.flags & F.CYCLE && !SCOOTER(r)) v *= 1.08;
   v *= (SCOOTER(r) ? [1, 0.9, 0.75] : [1, 0.85, 0.68])[e.rough];
@@ -164,7 +165,7 @@ export function topSpeed(r, world = {}) {
   let load = 0; for (const c of r.carry.values()) load += (c.kind.heavy ? 3 : 0.5) * (c.kind.size || 1);
   if (!SCOOTER(r)) v *= Math.max(0.72, 1 - 0.012 * load / (b.profile === 'cargo' ? 3 : 1));
   if (world.rain > 0.3 && !r.covered) v *= 0.94;
-  if (world.closed?.has(r.e) && !(r.air > 0)) v = Math.min(v, B.walk);
+  if (world.closed?.has(r.e) && !(r.air > 0)) v = Math.min(v, B.walk * (world.feel?.walk || 1));
   if (world.boost) v *= world.boost;
   return v;
 }
