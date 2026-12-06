@@ -26,7 +26,8 @@
 //
 // Arcade riding (all off unless the world names it, so a realistic shift rides as it always has):
 // world.feel scales the bicycle's acceleration, braking, moving across the street and the pace on
-// foot (feel.walk: a rider jogging with the bicycle through a pedestrian street); world.boost
+// foot (feel.walk: a rider jogging with the bicycle through a pedestrian street) and against a
+// one-way (feel.wrong, 0.65 otherwise); world.boost
 // (an espresso, a slipstream, a drift's kick) multiplies the top speed and the acceleration;
 // world.skill.drift lets a committed turn at speed keep its pace (a `drift` event) instead of
 // scrubbing it; world.skill.hop and input.hop lift the bicycle for a moment (r.air: over cobbles
@@ -159,7 +160,7 @@ export function topSpeed(r, world = {}) {
   if (g > 0) v *= Math.max(0.35, 1 - climb * g); else v *= Math.min(1.25, 1 - g * 1.5);
   if (b.profile === 'ebike' && r.ebat <= 0) v *= 0.8;   // a heavy bicycle without its motor
   if (r.flat) v *= 0.45;
-  if (r.wrong) v *= 0.65;
+  if (r.wrong) v *= world.feel?.wrong ?? 0.65;
   if (r.energy < 15) v *= 0.72; else if (r.energy < 30) v *= 0.9;
   if (r.water < 15) v *= 0.85;
   let load = 0; for (const c of r.carry.values()) load += (c.kind.heavy ? 3 : 0.5) * (c.kind.size || 1);

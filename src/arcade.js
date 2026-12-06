@@ -192,7 +192,14 @@ export function spawn(W, st, at, opts = {}) {
     let doors = X.doorsNear.get(poi.i);
     if (!doors) { doors = X.within(X.doors, poi.x, poi.y, N.dropMin, N.dropMax); X.doorsNear.set(poi.i, doors); }
     if (!doors.length) return null;
-    door = doors[randInt(st, doors.length)];
+    // A door near as the crow flies may be far round the blocks: a few tries for a short ride.
+    let bestKm = Infinity;
+    for (let tries = 0; tries < 4; tries++) {
+      const d = doors[randInt(st, doors.length)];
+      const k = rideLength(city, poi.at, d.at, 'bike');
+      if (k < bestKm) { bestKm = k; door = d; }
+      if (k <= N.dropMax * 1.5) break;
+    }
   }
   if (!door) return null;
   const km = Math.round(rideLength(city, poi.at, door.at, 'bike') / 10) / 100;
